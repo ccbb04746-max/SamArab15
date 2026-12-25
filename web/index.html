@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="samarab-token" content="__SAMARAB_TOKEN__" />
+  <title>SamArab15 — سام عرب 15 | أداة تعريب سامسونج أندرويد 15</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Segoe UI,Arial' font-size='18' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (RTL right side) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#g1)"/>
+            <path d="M12 13.5C12 11.57 13.57 10 15.5 10H22V13H15.7C15.31 13 15 13.31 15 13.7C15 14.02 15.22 14.3 15.53 14.38L20.38 15.6C22.22 16.06 23.5 17.71 23.5 19.6V20.5C23.5 22.43 21.93 24 20 24H12.5V21H19.8C20.19 21 20.5 20.69 20.5 20.3V19.7C20.5 19.38 20.28 19.1 19.97 19.02L15.12 17.8C13.28 17.34 12 15.69 12 13.8V13.5Z" fill="#fff"/>
+            <defs>
+              <linearGradient id="g1" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3B82F6"/>
+                <stop offset="1" stop-color="#1D4ED8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">سام عرب 15</div>
+          <div class="brand-sub">SamArab15 · One UI 7</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist">
+        <button class="nav-item active" data-tab="device">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <span>معلومات الجهاز</span>
+        </button>
+        <button class="nav-item" data-tab="theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <span>ثيم التعريب</span>
+        </button>
+        <button class="nav-item" data-tab="locale">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>تعريب ADB</span>
+        </button>
+        <button class="nav-item" data-tab="studio">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M16 14l2 2 4-4"/></svg>
+          <span>صانع الترجمة و RRO</span>
+        </button>
+        <button class="nav-item" data-tab="logs">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+          <span>السجل والدليل</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="adb-pill" id="adbStatusPill">
+          <span class="dot"></span>
+          <span id="adbStatusText">جارٍ فحص ADB...</span>
+        </div>
+        <div class="footer-actions">
+          <button class="btn-ghost btn-sm" id="btnSettingsAdb">إعداد ADB</button>
+          <button class="btn-ghost btn-sm danger-text" id="btnQuitApp">إنهاء</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">معلومات جهاز سامسونج</h1>
+          <p id="pageSubtitle">قراءة بيانات الهاتف وحالة الحماية واللغة عبر ADB</p>
+        </div>
+        <div class="topbar-controls">
+          <div class="device-chip" id="connChip">
+            <span class="dot dot-gray" id="connDot"></span>
+            <span id="connLabel">غير متصل</span>
+          </div>
+          <select id="serialSelect" class="select-sm" title="اختيار الجهاز">
+            <option value="">تلقائي (أول جهاز)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="btnRefreshDevice">
+            <span>قراءة INFO</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live job progress strip -->
+      <div class="job-bar hidden" id="jobBar">
+        <div class="job-bar-head">
+          <strong id="jobTask">جارٍ التنفيذ...</strong>
+          <span id="jobStats">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="jobFill" style="width:0%"></div>
+        </div>
+        <div class="job-detail" id="jobDetail">...</div>
+      </div>
+
+      <!-- Content Panels -->
+      <div class="content">
+        <!-- TAB 1: DEVICE INFO -->
+        <section class="panel active" id="tab-device">
+          <div class="warning-stack" id="deviceWarnings"></div>
+
+          <div class="hero-card" id="deviceHero">
+            <div class="hero-info">
+              <div class="hero-badge" id="heroBrandBadge">Samsung Only</div>
+              <h2 id="heroModel">لا يوجد هاتف سامسونج متصل حالياً</h2>
+              <p id="heroMeta">وصّل هاتف Samsung بكابل USB مع تفعيل تصحيح USB وإيقاف الحظر التلقائي (Auto Blocker)، ثم اضغط «قراءة INFO».</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-secondary btn-sm" data-intent="themes">فتح Galaxy Themes</button>
+              <button class="btn btn-secondary btn-sm" data-intent="locale">إعدادات اللغة</button>
+              <button class="btn btn-secondary btn-sm" data-intent="input">إعدادات الكيبورد</button>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat-card">
+              <div class="stat-label">إصدار أندرويد</div>
+              <div class="stat-value" id="stAndroid">—</div>
+              <div class="stat-foot" id="stSdk">SDK: —</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">واجهة سامسونج</div>
+              <div class="stat-value accent" id="stOneUI">—</div>
+              <div class="stat-foot" id="stPatch">التحديث الأمني: —</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">كود المنطقة (CSC)</div>
+              <div class="stat-value" id="stCSC">—</div>
+              <div class="stat-foot" id="stCarrier">المشغّل: —</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">حالة اللغة / الروت</div>
+              <div class="stat-value" id="stLocale">—</div>
+              <div class="stat-foot" id="stRoot">الروت: —</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>تفاصيل السوفت وير والنظام</h3>
+                <span class="muted" id="readAtLabel">—</span>
+              </div>
+              <dl class="kv-list">
+                <div><dt>الشركة / الطراز</dt><dd id="kvModel">—</dd></div>
+                <div><dt>الاسم الرمزي (Device)</dt><dd id="kvDevice">—</dd></div>
+                <div><dt>رقم البناء (Build ID)</dt><dd id="kvBuild" class="mono">—</dd></div>
+                <div><dt>النطاق الأساسي (Baseband)</dt><dd id="kvBaseband" class="mono">—</dd></div>
+                <div><dt>لغة النظام (system_locales)</dt><dd id="kvSysLoc" class="mono">—</dd></div>
+                <div><dt>لغة البنية (persist.sys.locale)</dt><dd id="kvPersistLoc" class="mono">—</dd></div>
+                <div><dt>إجبار RTL</dt><dd id="kvRTL">—</dd></div>
+                <div><dt>لوحة المفاتيح الافتراضية</dt><dd id="kvIME" class="mono">—</dd></div>
+              </dl>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>حالة خدمات الثيمات والتحكم</h3>
+              </div>
+              <dl class="kv-list">
+                <div><dt>Galaxy Themes (themestore)</dt><dd id="kvThemeStore">—</dd></div>
+                <div><dt>Theme Center (themecenter)</dt><dd id="kvThemeService">—</dd></div>
+                <div><dt>حالة البوتلودر</dt><dd id="kvBootloader">—</dd></div>
+                <div><dt>ثيم تعريب مسجّل عبر الأداة</dt><dd id="kvTrackedTheme">لا يوجد</dd></div>
+              </dl>
+              <div class="divider"></div>
+              <div class="card-subhead">إعادة تشغيل الجهاز</div>
+              <div class="btn-row">
+                <button class="btn btn-secondary btn-sm" data-reboot="normal">إعادة تشغيل عادية</button>
+                <button class="btn btn-secondary btn-sm" data-reboot="recovery">وضع Recovery</button>
+                <button class="btn btn-secondary btn-sm" data-reboot="download">وضع Download</button>
+              </div>
+              <div class="divider"></div>
+              <div class="btn-row">
+                <button class="btn btn-secondary btn-sm" data-intent="settings">فتح الإعدادات</button>
+                <button class="btn btn-secondary btn-sm" data-intent="developer">خيارات المطوّر</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: SAMSUNG THEME MANAGER -->
+        <section class="panel" id="tab-theme">
+          <div class="callout callout-info">
+            <strong>كيف يعمل ثيم تعريب سامسونج One UI 7 (أندرويد 15)؟</strong>
+            <p>تقوم هذه الصفحة بتثبيت حزمة ثيم تعريب جاهزة (<code>.apk</code> أو <code>.zip</code> أو مجلد يحتوي ملفات Overlays) عبر ADB بالترتيب الصحيح، ثم تفتح <strong>Galaxy Themes</strong> لتفعيل الثيم. البرنامج <strong>لا يزوّر شهادات توقيع سامسونج</strong>؛ استخدم حزمة ثيم مقبولة من محرك Galaxy Themes أو موديول Overlays متوافق مع جهازك.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>1) حزم الثيمات المتوفرة</h3>
+                <div class="btn-row compact">
+                  <button class="btn btn-secondary btn-sm" id="btnOpenThemesDir">فتح مجلد themes</button>
+                  <button class="btn btn-secondary btn-sm" id="btnReloadThemes">تحديث</button>
+                </div>
+              </div>
+
+              <div class="upload-zone" id="themeUploadZone">
+                <input type="file" id="themeFileInput" multiple accept=".apk,.zip" hidden />
+                <div class="upload-title">اسحب أو اختر ملف ثيم (<code>.zip</code> أو عدة ملفات <code>.apk</code>)</div>
+                <div class="upload-sub">يُحفظ داخل مجلد <code>themes/</code> بجوار البرنامج ويظهر فوراً في القائمة أدناه.</div>
+                <button class="btn btn-primary btn-sm" id="btnPickThemeFiles">اختيار ملفات الثيم</button>
+              </div>
+
+              <div class="pack-list" id="themePackList">
+                <div class="empty-state">لا توجد حزم ثيمات في مجلد <code>themes/</code> بعد. أضف ملف <code>.zip</code> أو <code>.apk</code> من الأعلى.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>2) محتوى الحزمة والتثبيت</h3>
+                <span class="badge" id="selectedPackBadge">لم يتم اختيار حزمة</span>
+              </div>
+
+              <div class="table-wrap small-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>الملف</th>
+                      <th>التصنيف المتوقع</th>
+                      <th>الحجم</th>
+                    </tr>
+                  </thead>
+                  <tbody id="packItemsBody">
+                    <tr><td colspan="3" class="muted center">اختر حزمة من القائمة لمشاهدة الملفات وترتيب التثبيت.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="chkOpenStoreAfter" checked />
+                <span>فتح <strong>Galaxy Themes</strong> تلقائياً بعد انتهاء التثبيت لتطبيق الثيم</span>
+              </label>
+
+              <div class="btn-row">
+                <button class="btn btn-success btn-lg grow" id="btnInstallTheme" disabled>تثبيت ثيم التعريب الآن</button>
+                <button class="btn btn-secondary" data-intent="themes">فتح الثيمات</button>
+              </div>
+
+              <div class="divider"></div>
+              <div class="card-subhead">إدارة خدمة الثيمات وإزالة التعريب</div>
+              <div class="btn-row">
+                <button class="btn btn-warning btn-sm" id="btnDisableThemeStore">تعطيل مؤقت للثيمات</button>
+                <button class="btn btn-secondary btn-sm" id="btnEnableThemeStore">إعادة تفعيل Galaxy Themes</button>
+                <button class="btn btn-danger btn-sm" id="btnUninstallTheme">حذف الثيم المسجّل</button>
+              </div>
+              <p class="hint-text">تنبيه: في بعض تحديثات One UI 7 قد يمنع النظام تعطيل تطبيق الثيمات أو ينتهي وضع التجربة (Try it out)؛ يمكنك دوماً إعادة التفعيل أو الرجوع للثيم الافتراضي بأمان.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>خطوات تطبيق الثيم على هاتف سامسونج بعد التثبيت</h3>
+            <ol class="steps-list">
+              <li>بعد انتهاء التثبيت ستفتح صفحة <strong>Galaxy Themes → محتوياتي (My Stuff) → الثيمات</strong>.</li>
+              <li>اختر ثيم التعريب المثبّت واضغط <strong>تجربة (Try it out)</strong> أو <strong>تطبيق (Apply)</strong>.</li>
+              <li>أعد تشغيل الهاتف إذا لزم الأمر لتحديث نصوص شريط الإشعارات والإعدادات.</li>
+              <li>لإضافة اللغة العربية لتطبيقات مثل واتساب ومتجر Play وكروم، انتقل إلى تبويب <strong>«تعريب ADB»</strong> وطبّق لغة التطبيقات أيضاً.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- TAB 3: DIRECT ADB LOCALE ENGINE -->
+        <section class="panel" id="tab-locale">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>ضبط لغة النظام واتجاه الواجهة (بدون روت)</h3>
+              </div>
+              <div class="form-group">
+                <label for="localePreset">اختيار اللغة العربية المستهدفة</label>
+                <select id="localePreset" class="input">
+                  <option value="ar-YE,en-US">العربية — اليمن (ar-YE,en-US)</option>
+                  <option value="ar-SA,en-US">العربية — السعودية (ar-SA,en-US)</option>
+                  <option value="ar-EG,en-US">العربية — مصر (ar-EG,en-US)</option>
+                  <option value="ar-AE,en-US">العربية — الإمارات (ar-AE,en-US)</option>
+                  <option value="ar-IQ,en-US">العربية — العراق (ar-IQ,en-US)</option>
+                  <option value="ar-JO,en-US">العربية — الأردن (ar-JO,en-US)</option>
+                  <option value="ar-MA,en-US">العربية — المغرب (ar-MA,en-US)</option>
+                  <option value="ar-001,en-US">العربية — القياسية (ar-001,en-US)</option>
+                  <option value="en-US">الرجوع للإنجليزية (en-US)</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btnApplySysLocale">تطبيق system_locales</button>
+                <button class="btn btn-secondary" id="btnForceRtlOn">تفعيل اتجاه RTL</button>
+                <button class="btn btn-secondary" id="btnForceRtlOff">إيقاف RTL</button>
+              </div>
+
+              <div class="divider"></div>
+              <div class="card-subhead">منح صلاحية CHANGE_CONFIGURATION لتطبيق مساعد</div>
+              <div class="inline-form">
+                <input type="text" id="helperPkgInput" class="input mono" value="jp.co.c_lis.ccl.morelocale" placeholder="مثال: jp.co.c_lis.ccl.morelocale" />
+                <button class="btn btn-secondary" id="btnGrantConfig">منح الصلاحية</button>
+              </div>
+              <p class="hint-text">يعمل هذا الأمر مع تطبيقات مثل MoreLocale 2 وSetEdit أو أي أداة تفعيل لغة مثبتة على الهاتف.</p>
+
+              <div class="divider"></div>
+              <div class="card-subhead">نسخ احتياطي واسترجاع إعدادات اللغة</div>
+              <div class="btn-row">
+                <button class="btn btn-success btn-sm" id="btnCreateBackup">أخذ نسخة احتياطية</button>
+                <select id="backupSelect" class="input select-inline">
+                  <option value="">— اختر نسخة للاسترجاع —</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" id="btnRestoreBackup">استرجاع</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>تعريب التطبيقات (Android 13–15 · cmd locale)</h3>
+                <div class="btn-row compact">
+                  <select id="pkgScope" class="select-sm">
+                    <option value="third">تطبيقات المستخدم</option>
+                    <option value="samsung">تطبيقات سامسونج</option>
+                    <option value="all">جميع الحزم</option>
+                  </select>
+                  <button class="btn btn-secondary btn-sm" id="btnLoadPackages">جلب القائمة</button>
+                </div>
+              </div>
+              <div class="inline-form">
+                <input type="text" id="pkgSearch" class="input" placeholder="ابحث باسم الحزمة (مثال: whatsapp أو samsung)..." />
+                <button class="btn btn-ghost btn-sm" id="btnSelectAllPkgs">تحديد الكل</button>
+                <button class="btn btn-ghost btn-sm" id="btnClearPkgs">إلغاء</button>
+              </div>
+              <div class="pkg-list" id="pkgList">
+                <div class="empty-state">اضغط «جلب القائمة» لتحميل تطبيقات الهاتف عبر ADB.</div>
+              </div>
+              <div class="btn-row space-top">
+                <button class="btn btn-primary grow" id="btnApplyAppLocales">تعريب التطبيقات المحددة</button>
+                <button class="btn btn-secondary" id="btnResetAppLocales">إعادة للافتراضي</button>
+              </div>
+              <div class="hint-text" id="pkgCountLabel">المحدد: 0 حزمة</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: OVERLAY & TRANSLATION STUDIO -->
+        <section class="panel" id="tab-studio">
+          <div class="callout callout-info">
+            <strong>صانع حزمة الترجمة و RRO لسامسونج One UI 7 (Android 15)</strong>
+            <p>يتضمن البرنامج قاموساً عربياً أساسياً لنصوص الإعدادات وشريط الإشعارات والاتصال والرسائل. يمكنك استيراد أي ملف <code>strings.xml</code> مسحوب من APK لسامسونج ليترجم المفاتيح المتطابقة تلقائياً، ثم التصدير كـ <strong>موارد ثيم</strong> أو <strong>مشروع موديول Magisk/KernelSU RRO</strong> أو <strong>سكربت Android 15 <code>cmd overlay fabricate</code></strong>.</p>
+          </div>
+
+          <div class="card">
+            <div class="studio-toolbar">
+              <div class="inline-form grow">
+                <select id="studioPkgFilter" class="input select-inline">
+                  <option value="ALL">كل الحزم (الكل)</option>
+                  <option value="com.android.settings">com.android.settings — الإعدادات</option>
+                  <option value="com.android.systemui">com.android.systemui — النظام والإشعارات</option>
+                  <option value="android">android — الإطار الأساسي</option>
+                  <option value="com.samsung.android.dialer">com.samsung.android.dialer — الهاتف</option>
+                  <option value="com.samsung.android.incallui">com.samsung.android.incallui — شاشة المكالمات</option>
+                  <option value="com.samsung.android.messaging">com.samsung.android.messaging — الرسائل</option>
+                  <option value="com.samsung.android.contacts">com.samsung.android.contacts — جهات الاتصال</option>
+                </select>
+                <input type="text" id="studioSearch" class="input" placeholder="ابحث بالمفتاح أو الإنجليزية أو العربية..." />
+              </div>
+              <div class="btn-row compact">
+                <button class="btn btn-secondary btn-sm" id="btnOpenImportXML">استيراد strings.xml</button>
+                <button class="btn btn-secondary btn-sm" id="btnAddEntry">+ إضافة نص</button>
+                <button class="btn btn-ghost btn-sm" id="btnResetDict">إعادة القاموس</button>
+              </div>
+            </div>
+
+            <div class="table-wrap studio-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:17%">الحزمة</th>
+                    <th style="width:22%">المفتاح (key)</th>
+                    <th style="width:21%">النص الإنجليزي</th>
+                    <th style="width:35%">الترجمة العربية</th>
+                    <th style="width:5%"></th>
+                  </tr>
+                </thead>
+                <tbody id="studioTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="export-bar">
+              <div class="muted" id="studioStats">عدد النصوص المترجمة: 0</div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" data-export="resources">تصدير values-ar (ZIP)</button>
+                <button class="btn btn-success btn-sm" data-export="magisk">تصدير مشروع Magisk RRO (ZIP)</button>
+                <button class="btn btn-secondary btn-sm" data-export="fabricate">تصدير سكربت fabricate أندرويد 15 (ZIP)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: LOGS & TECHNICIAN GUIDE -->
+        <section class="panel" id="tab-logs">
+          <div class="grid-2">
+            <div class="card log-card">
+              <div class="card-head">
+                <h3>سجل العمليات المباشر (ADB Log)</h3>
+                <div class="btn-row compact">
+                  <button class="btn btn-secondary btn-sm" id="btnCopyLog">نسخ</button>
+                  <button class="btn btn-secondary btn-sm" id="btnSaveLog">حفظ TXT</button>
+                  <button class="btn btn-ghost btn-sm" id="btnClearLog">مسح</button>
+                </div>
+              </div>
+              <div class="console" id="logConsole"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>دليل فني سريع لسامسونج Android 15 (One UI 7)</h3>
+              </div>
+              <div class="guide-block">
+                <h4>1. تجهيز الهاتف قبل التوصيل</h4>
+                <ul>
+                  <li>ثبّت <strong>Samsung USB Driver</strong> على ويندوز واستخدم كابل بيانات أصلي.</li>
+                  <li>من الإعدادات ← <strong>حول الهاتف</strong> ← <strong>معلومات البرنامج</strong> ← اضغط على <strong>رقم الإصدار</strong> 7 مرات.</li>
+                  <li>من <strong>خيارات المطوّر</strong> فعّل <strong>تصحيح USB (USB Debugging)</strong>.</li>
+                  <li>مهم في One UI 7: اذهب إلى <strong>الحماية والخصوصية ← الحظر التلقائي (Auto Blocker)</strong> وأوقفه مؤقتاً أثناء تثبيت الثيم عبر USB.</li>
+                </ul>
+              </div>
+              <div class="guide-block">
+                <h4>2. الفرق بين طرق التعريب الثلاث</h4>
+                <ul>
+                  <li><strong>ثيم التعريب (Galaxy Themes):</strong> الأنسب بدون روت لإظهار الإعدادات وقوائم النظام بالعربية (يعتمد على حزمة ثيم مقبولة من محرك الثيمات).</li>
+                  <li><strong>تعريب ADB (<code>cmd locale</code>):</strong> آمن 100% ولا يحتاج ثيم أو روت؛ يحوّل التطبيقات التي تحتوي لغة عربية مثل واتساب وجوجل ومتجر Play.</li>
+                  <li><strong>صانع RRO / موديول Magisk:</strong> لتوليد ترجمة كاملة مخصّصة (لأجهزة الروت أو عبر <code>cmd overlay fabricate</code> في أندرويد 14/15).</li>
+                </ul>
+              </div>
+              <div class="guide-block">
+                <h4>3. إزالة الثيم بأمان</h4>
+                <ul>
+                  <li>من الهاتف: اضغط مطوّلاً على الشاشة الرئيسية ← <strong>السمات</strong> ← <strong>محتوياتي</strong> ← طبّق الثيم <strong>الافتراضي (Default)</strong>.</li>
+                  <li>ثم اضغط <strong>«حذف الثيم المسجّل»</strong> من تبويب ثيم التعريب لإزالة كل حزم الـ Overlay التي ثبّتها البرنامج.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: ADB Settings -->
+  <div class="modal-backdrop hidden" id="adbModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>إعداد مسار أداة ADB</h3>
+        <button class="btn-close" data-close="adbModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint-text">يبحث البرنامج تلقائياً عن <code>platform-tools\adb.exe</code> بجانب ملف التشغيل أو في متغيّر <code>PATH</code>.</p>
+        <div class="form-group">
+          <label>المسار الحالي أو المخصّص لملف adb.exe</label>
+          <input type="text" id="adbPathInput" class="input mono" placeholder="C:\platform-tools\adb.exe" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnSaveAdbPath">حفظ المسار</button>
+          <button class="btn btn-success" id="btnDownloadAdb">تحميل platform-tools الرسمي (Google)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import strings.xml -->
+  <div class="modal-backdrop hidden" id="importXmlModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>استيراد ملف strings.xml</h3>
+        <button class="btn-close" data-close="importXmlModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>الحزمة المستهدفة</label>
+          <select id="importXmlPkg" class="input">
+            <option value="com.android.settings">com.android.settings</option>
+            <option value="com.android.systemui">com.android.systemui</option>
+            <option value="android">android</option>
+            <option value="com.samsung.android.dialer">com.samsung.android.dialer</option>
+            <option value="com.samsung.android.incallui">com.samsung.android.incallui</option>
+            <option value="com.samsung.android.messaging">com.samsung.android.messaging</option>
+            <option value="com.samsung.android.contacts">com.samsung.android.contacts</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الصق محتوى strings.xml أو اختر ملفاً</label>
+          <input type="file" id="xmlFilePick" accept=".xml" class="input" />
+          <textarea id="xmlPasteArea" class="input mono" rows="9" placeholder="<resources>&#10;  <string name=&quot;settings_label&quot;>Settings</string>&#10;</resources>"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnRunImportXML">استيراد ومطابقة القاموس العربي</button>
+          <button class="btn btn-ghost" data-close="importXmlModal">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
