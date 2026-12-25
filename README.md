@@ -1,5 +1,9 @@
 # SamArab15 — سام عرب 15 (أداة تعريب سامسونج أندرويد 15 / One UI 7)
 
+## التحميل المباشر لويندوز (64-بت)
+- **[تحميل الحزمة الجاهزة SamArab15-win64-package.zip (3.1 MB)](https://github.com/ccbb04746-max/SamArab15/raw/main/releases/SamArab15-win64-package.zip)**
+  - تحتوي على `SamArab15-win64.exe` + الدليل العربي `README_AR.md` + مجلدَي `themes/` و`backups/`.
+
 برنامج ويندوز مستقل (ملف `.exe` واحد بدون الحاجة لتثبيت Python أو .NET) مخصّص لأجهزة **Samsung Galaxy** بنظام **Android 15 (One UI 7)** بواجهة عربية `RTL` حديثة.
 
 ## المميزات الرئيسية
