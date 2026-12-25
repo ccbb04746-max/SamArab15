@@ -1,6 +1,7 @@
 dist/
 *.exe
 *.zip
+!releases/SamArab15-win64-package.zip
 backups/
 themes/_extracted/
 *.log
